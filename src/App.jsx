@@ -467,13 +467,18 @@ const App = () => {
                     {activeFilter === 'scheduled' && <Calendar size={60} className="mx-auto" />}
                     {activeFilter === 'completed' && <Award size={60} className="mx-auto" />}
                   </div>
-                  <p className="text-slate-600 text-xl font-bold mb-1">No {activeFilter} auctions found</p>
-                  <p className="text-slate-400 text-base mb-5">
-                    {searchTerm 
-                      ? `No ${activeFilter} auctions match your search "${searchTerm}"`
-                      : `There are currently no ${activeFilter} auctions available`
-                    }
-                  </p>
+                 <p className="text-slate-600 text-4xl md:text-5xl font-bold mb-3 tracking-wide">No {activeFilter} auctions found</p>
+
+
+
+
+             <p className="text-slate-400 text-2xl md:text-3xl mb-6 tracking-wide">
+  {searchTerm 
+    ? `No ${activeFilter} auctions match your search "${searchTerm}". Please check your spelling, try different keywords, or explore other categories to see all available auctions.`
+    : `There are currently no ${activeFilter} auctions available. Please try other search terms, check back later, or explore different categories to find auctions that interest you.`
+  }
+</p>
+
                   <button
                     onClick={() => {
                       setActiveFilter('all');
@@ -491,21 +496,27 @@ const App = () => {
 
         {/* Empty State for Search with No Results */}
         {filteredAuctions.length === 0 && activeFilter === 'all' && searchTerm && (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            <div className="md:col-span-2 lg:col-span-3 bg-white/95 backdrop-blur-xl rounded-3xl shadow-2xl p-12 text-center">
-              <div className="text-slate-300 mb-4">
-                <Search size={60} className="mx-auto" />
-              </div>
-              <p className="text-slate-600 text-xl font-bold mb-1">No auctions match "{searchTerm}"</p>
-              <p className="text-slate-400 text-base mb-5">Try different keywords or clear your search</p>
-              <button
-                onClick={() => setSearchTerm('')}
-                className="px-6 py-3 bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-xl font-bold hover:shadow-lg transition-all"
-              >
-                Clear Search
-              </button>
-            </div>
-          </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+  <div className="md:col-span-2 lg:col-span-3 bg-white/95 backdrop-blur-xl rounded-3xl shadow-2xl p-12 text-center">
+    <div className="text-slate-300 mb-4">
+      <Search size={60} className="mx-auto" />
+    </div>
+
+    <p className="text-slate-600 text-4xl md:text-5xl font-bold mb-3 tracking-wide">
+      No auctions match "{searchTerm}"
+    </p>
+    <p className="text-slate-400 text-2xl md:text-3xl mb-6 tracking-wide">
+      Please check your spelling, try other search terms, or explore different categories to see all available options
+    </p>
+
+    <button
+      onClick={() => setSearchTerm('')}
+      className="px-8 py-4 text-lg bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-xl font-bold hover:shadow-lg hover:scale-105 transition-all"
+    >
+      Clear Search
+    </button>
+  </div>
+</div>
         )}
       </div>
     </div>
